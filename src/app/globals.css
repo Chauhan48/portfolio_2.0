@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+@theme {
+  --color-amber: #FFB000;
+  --color-amber-dim: #B37D00;
+  --color-phosphor-green: #33FF33;
+  --color-phosphor-green-dim: #104010;
+  --color-chassis-beige: #D8CEB9;
+  --color-chassis-dark: #B8AC93;
+  --color-chassis-shadow: #8C8068;
+  --color-key-cream: #E6DEC8;
+  --color-key-dark: #3B3830;
+  --color-light-primary: #B37000;
+  --color-light-on-primary: #161616;
+  --color-light-surface: #D8CEB9;
+  --color-light-on-surface: #1F1D18;
+  --color-dark-primary: #FFB000;
+  --color-dark-on-primary: #141002;
+  --color-dark-surface: #12110D;
+  --color-dark-on-surface: #F7E6C4;
+
+  --font-display: var(--font-space-grotesk), sans-serif;
+  --font-headline: var(--font-space-grotesk), sans-serif;
+  --font-body: var(--font-space-mono), monospace;
+  --font-mono: var(--font-space-mono), monospace;
+}
+
+/* CRT Phosphor Screen & Scanlines (Desktop) */
+.crt-monitor-screen {
+  background: radial-gradient(circle at 50% 50%, #1c1810 0%, #0d0c09 85%, #050504 100%);
+  position: relative;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.9), inset 0 0 15px rgba(255, 176, 0, 0.2);
+}
+.crt-monitor-screen::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(18, 17, 13, 0) 50%, rgba(0, 0, 0, 0.35) 50%);
+  background-size: 100% 4px;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.65;
+}
+
+/* CRT Phosphor Screen & Scanlines (Mobile) */
+.crt-screen-mobile {
+  background: radial-gradient(circle at 50% 50%, #1c1810 0%, #0d0c09 85%, #050504 100%);
+  position: relative;
+  box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.95), inset 0 0 10px rgba(255, 176, 0, 0.2);
+}
+.crt-screen-mobile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(18, 17, 13, 0) 50%, rgba(0, 0, 0, 0.35) 50%);
+  background-size: 100% 3px;
+  pointer-events: none;
+  opacity: 0.65;
+  z-index: 40;
+}
+
+/* Outer Chassis Bevels */
+.chassis-case {
+  background-color: #D8CEB9;
+  box-shadow: 
+    inset 2px 2px 0px #F5EFE3,
+    inset -3px -3px 0px #948870,
+    0 20px 40px rgba(0, 0, 0, 0.6);
+  border: 2px solid #8C8068;
+}
+
+.handheld-shell {
+  background-color: #D8CEB9;
+  box-shadow: 
+    inset 2px 2px 0px #F5EFE3,
+    inset -2px -2px 0px #948870,
+    0 10px 25px rgba(0, 0, 0, 0.5);
+  border: 2px solid #8C8068;
+}
+
+/* Screen Bezels */
+.screen-bezel {
+  background-color: #38342C;
+  box-shadow: 
+    inset 4px 4px 10px rgba(0,0,0,0.8),
+    inset -2px -2px 4px rgba(255,255,255,0.1),
+    0 2px 4px rgba(0,0,0,0.3);
+  border: 3px solid #28241D;
+}
+
+.handheld-bezel {
+  background-color: #38342C;
+  box-shadow: 
+    inset 3px 3px 6px rgba(0,0,0,0.8),
+    inset -1px -1px 2px rgba(255,255,255,0.1);
+  border: 2px solid #28241D;
+}
+
+/* Realistic 3D Keycaps (Desktop) */
+.keycap {
+  background: #E6DEC8;
+  color: #2E2B23;
+  border-radius: 4px;
+  box-shadow: 
+    0 4px 0 #9E937D,
+    0 5px 3px rgba(0, 0, 0, 0.4),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.8),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.2);
+  transition: transform 50ms ease-out, box-shadow 50ms ease-out, background-color 50ms ease-out;
+  user-select: none;
+}
+.keycap-dark {
+  background: #4A453B;
+  color: #F7E6C4;
+  box-shadow: 
+    0 4px 0 #2B2822,
+    0 5px 3px rgba(0, 0, 0, 0.5),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.2),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.4);
+}
+.keycap-amber {
+  background: #FFB000;
+  color: #141002;
+  box-shadow: 
+    0 4px 0 #B37D00,
+    0 5px 3px rgba(0, 0, 0, 0.4),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.6),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.2);
+}
+.keycap:active, .keycap.key-active {
+  transform: translateY(3px);
+  box-shadow: 
+    0 1px 0 #9E937D,
+    0 2px 2px rgba(0, 0, 0, 0.4),
+    inset 0 2px 3px rgba(0, 0, 0, 0.3) !important;
+  background-color: #FFB000 !important;
+  color: #141002 !important;
+}
+.keycap-dark:active, .keycap-dark.key-active {
+  transform: translateY(3px);
+  box-shadow: 
+    0 1px 0 #2B2822,
+    0 2px 2px rgba(0, 0, 0, 0.5),
+    inset 0 2px 3px rgba(0, 0, 0, 0.4) !important;
+  background-color: #FFB000 !important;
+  color: #141002 !important;
+}
+
+/* Tactile Mobile Keycaps */
+.keycap-m {
+  background: #E6DEC8;
+  color: #2E2B23;
+  border-radius: 3px;
+  box-shadow: 
+    0 3px 0 #9E937D,
+    0 3px 2px rgba(0, 0, 0, 0.35),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.8),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.2);
+  transition: transform 40ms ease-out, box-shadow 40ms ease-out, background-color 40ms ease-out;
+  user-select: none;
+}
+.keycap-m-dark {
+  background: #4A453B;
+  color: #F7E6C4;
+  box-shadow: 
+    0 3px 0 #2B2822,
+    0 3px 2px rgba(0, 0, 0, 0.4),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.2),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.4);
+}
+.keycap-m-amber {
+  background: #FFB000;
+  color: #141002;
+  box-shadow: 
+    0 3px 0 #B37D00,
+    0 3px 2px rgba(0, 0, 0, 0.4),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.6),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.2);
+}
+.keycap-m:active, .keycap-m.key-active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #9E937D, inset 0 2px 2px rgba(0,0,0,0.3) !important;
+  background-color: #FFB000 !important;
+  color: #141002 !important;
+}
+.keycap-m-dark:active, .keycap-m-dark.key-active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #2B2822, inset 0 2px 2px rgba(0,0,0,0.4) !important;
+  background-color: #FFB000 !important;
+  color: #141002 !important;
+}
+
+/* Glow Effects */
+.amber-glow {
+  text-shadow: 0 0 6px rgba(255, 176, 0, 0.65);
+}
+.phosphor-green-glow {
+  text-shadow: 0 0 6px rgba(51, 255, 51, 0.7);
+}
+.phosphor-glow {
+  text-shadow: 0 0 6px rgba(51, 255, 51, 0.7);
+}
+
+/* Custom Scrollbar for CRT windows */
+.retro-scroll::-webkit-scrollbar {
+  width: 8px;
+  background: #14120D;
+  border-left: 1px solid #FFB000;
+}
+.retro-scroll::-webkit-scrollbar-thumb {
+  background: #FFB000;
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.crt-cursor {
+  animation: blink 1s infinite;
+}

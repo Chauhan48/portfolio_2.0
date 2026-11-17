@@ -1,0 +1,922 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Retro Workstation Portfolio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'amber': '#FFB000',
+        'amber-dim': '#B37D00',
+        'phosphor-green': '#33FF33',
+        'chassis-beige': '#D8CEB9',
+        'chassis-dark': '#B8AC93',
+        'chassis-shadow': '#8C8068',
+        'key-cream': '#E6DEC8',
+        'key-dark': '#3B3830',
+        'light-primary': '#B37000',
+        'light-on-primary': '#161616',
+        'light-surface': '#D8CEB9',
+        'light-on-surface': '#1F1D18',
+        'dark-primary': '#FFB000',
+        'dark-on-primary': '#141002',
+        'dark-surface': '#12110D',
+        'dark-on-surface': '#F7E6C4',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '14px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Space Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['38px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '60ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.15, 0.9, 0.3, 1.2)',
+        'surface-exit': 'ease-in',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    /* CRT Phosphor Screen & Scanlines */
+    .crt-monitor-screen {
+      background: radial-gradient(circle at 50% 50%, #1c1810 0%, #0d0c09 85%, #050504 100%);
+      position: relative;
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.9), inset 0 0 15px rgba(255, 176, 0, 0.2);
+    }
+    .crt-monitor-screen::before {
+      content: " ";
+      display: block;
+      position: absolute;
+      top: 0; left: 0; bottom: 0; right: 0;
+      background: linear-gradient(rgba(18, 17, 13, 0) 50%, rgba(0, 0, 0, 0.35) 50%);
+      background-size: 100% 4px;
+      z-index: 40;
+      pointer-events: none;
+      opacity: 0.65;
+    }
+
+    /* Outer Chassis Bevel */
+    .chassis-case {
+      background-color: #D8CEB9;
+      box-shadow: 
+        inset 2px 2px 0px #F5EFE3,
+        inset -3px -3px 0px #948870,
+        0 20px 40px rgba(0, 0, 0, 0.6);
+      border: 2px solid #8C8068;
+    }
+    .screen-bezel {
+      background-color: #38342C;
+      box-shadow: 
+        inset 4px 4px 10px rgba(0,0,0,0.8),
+        inset -2px -2px 4px rgba(255,255,255,0.1),
+        0 2px 4px rgba(0,0,0,0.3);
+      border: 3px solid #28241D;
+    }
+
+    /* Realistic 3D Keycaps */
+    .keycap {
+      background: #E6DEC8;
+      color: #2E2B23;
+      border-radius: 4px;
+      box-shadow: 
+        0 4px 0 #9E937D,
+        0 5px 3px rgba(0, 0, 0, 0.4),
+        inset 1px 1px 0 rgba(255, 255, 255, 0.8),
+        inset -1px -1px 0 rgba(0, 0, 0, 0.2);
+      transition: transform 50ms ease-out, box-shadow 50ms ease-out, background-color 50ms ease-out;
+      user-select: none;
+    }
+    .keycap-dark {
+      background: #4A453B;
+      color: #F7E6C4;
+      box-shadow: 
+        0 4px 0 #2B2822,
+        0 5px 3px rgba(0, 0, 0, 0.5),
+        inset 1px 1px 0 rgba(255, 255, 255, 0.2),
+        inset -1px -1px 0 rgba(0, 0, 0, 0.4);
+    }
+    .keycap-amber {
+      background: #FFB000;
+      color: #141002;
+      box-shadow: 
+        0 4px 0 #B37D00,
+        0 5px 3px rgba(0, 0, 0, 0.4),
+        inset 1px 1px 0 rgba(255, 255, 255, 0.6),
+        inset -1px -1px 0 rgba(0, 0, 0, 0.2);
+    }
+    .keycap:active, .keycap.key-active {
+      transform: translateY(3px);
+      box-shadow: 
+        0 1px 0 #9E937D,
+        0 2px 2px rgba(0, 0, 0, 0.4),
+        inset 0 2px 3px rgba(0, 0, 0, 0.3) !important;
+      background-color: #FFB000 !important;
+      color: #141002 !important;
+    }
+    .keycap-dark:active, .keycap-dark.key-active {
+      transform: translateY(3px);
+      box-shadow: 
+        0 1px 0 #2B2822,
+        0 2px 2px rgba(0, 0, 0, 0.5),
+        inset 0 2px 3px rgba(0, 0, 0, 0.4) !important;
+      background-color: #FFB000 !important;
+      color: #141002 !important;
+    }
+
+    /* Terminal Cursors & Windows */
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .crt-cursor {
+      animation: blink 1s infinite;
+    }
+    .amber-glow {
+      text-shadow: 0 0 6px rgba(255, 176, 0, 0.65);
+    }
+    .phosphor-green-glow {
+      text-shadow: 0 0 6px rgba(51, 255, 51, 0.7);
+    }
+
+    /* Custom Scrollbar for CRT windows */
+    .retro-scroll::-webkit-scrollbar {
+      width: 10px;
+      background: #14120D;
+      border-left: 1px solid #FFB000;
+    }
+    .retro-scroll::-webkit-scrollbar-thumb {
+      background: #FFB000;
+    }
+  </style>
+</head>
+<body class="bg-[#1F1E1B] text-dark-on-surface font-body min-h-[1024px] p-4 md:p-8 flex flex-col items-center" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- MAIN RETRO WORKSTATION HARDWARE CASE -->
+  <div class="chassis-case w-full max-w-[1040px] rounded-xl p-4 md:p-6 flex flex-col gap-4 mx-auto">
+
+    <!-- TOP SECTION: CRT MONITOR SHELL -->
+    <div class="screen-bezel rounded-lg p-3 md:p-4 flex flex-col">
+
+      <!-- CRT DISPLAY SCREEN -->
+      <div id="crtScreen" class="crt-monitor-screen rounded border border-[#2B2821] overflow-hidden flex flex-col h-[440px] text-amber">
+        
+        <!-- MACINTOSH-STYLE TOP MENU BAR -->
+        <header class="bg-[#24211A] border-b border-amber/40 px-3 py-1.5 flex items-center justify-between text-body-sm select-none z-30">
+          <div class="flex items-center gap-1 sm:gap-2">
+            <!-- Retro Apple/Terminal Logo Icon -->
+            <button onclick="openWindow(&#39;welcome&#39;)" class="flex items-center gap-1.5 px-2 py-0.5 rounded-sm hover:bg-amber hover:text-dark-on-primary transition-colors font-bold font-headline">
+              <span class="inline-block w-2.5 h-2.5 bg-amber rounded-none"></span>
+              <span>SYS//2026</span>
+            </button>
+
+            <span class="text-amber-dim">|</span>
+
+            <!-- Top Menu Items: About, Experience, Projects, Tech Stack, Reach Out -->
+            <nav class="flex items-center gap-1">
+              <button onclick="openWindow(&#39;about&#39;)" id="nav-about" class="px-2.5 py-0.5 rounded-sm hover:bg-amber hover:text-dark-on-primary transition-colors">
+                [ ABOUT ]
+              </button>
+              <button onclick="openWindow(&#39;experience&#39;)" id="nav-experience" class="px-2.5 py-0.5 rounded-sm hover:bg-amber hover:text-dark-on-primary transition-colors">
+                [ WORK EXPERIENCE ]
+              </button>
+              <button onclick="openWindow(&#39;projects&#39;)" id="nav-projects" class="px-2.5 py-0.5 rounded-sm hover:bg-amber hover:text-dark-on-primary transition-colors">
+                [ PROJECTS ]
+              </button>
+              <button onclick="openWindow(&#39;techstack&#39;)" id="nav-techstack" class="px-2.5 py-0.5 rounded-sm hover:bg-amber hover:text-dark-on-primary transition-colors">
+                [ TECH STACK ]
+              </button>
+              <button onclick="openWindow(&#39;contact&#39;)" id="nav-contact" class="px-2.5 py-0.5 rounded-sm hover:bg-phosphor-green hover:text-dark-on-primary text-phosphor-green transition-colors font-bold">
+                [ REACH OUT / TRANSMIT ]
+              </button>
+            </nav>
+          </div>
+
+          <!-- Top Right System Metrics / Clock -->
+          <div class="flex items-center gap-3 text-body-sm font-mono text-amber-dim">
+            <span class="hidden md:inline-flex items-center gap-1 text-phosphor-green">
+              <span class="w-2 h-2 rounded-full bg-phosphor-green inline-block animate-pulse"></span>
+              ONLINE 9600 BAUD
+            </span>
+            <span class="border-l border-amber/30 pl-2 text-amber" id="liveClock">12:42:09</span>
+          </div>
+        </header>
+
+        <!-- DESKTOP WORKSPACE (WALLPAPER + APPS) -->
+        <main class="relative flex-1 p-4 md:p-6 overflow-hidden flex flex-col justify-between z-10 select-none">
+          
+          <!-- DESKTOP WALLPAPER: BIO & INTRO LOGO (Just like user specified) -->
+          <div class="pointer-events-none absolute inset-0 p-6 md:p-10 flex flex-col justify-between opacity-85 z-0">
+            <!-- Upper Bio Spec Sheet -->
+            <div class="max-w-2xl space-y-3">
+              <div class="inline-block border border-amber/30 bg-dark-surface/40 px-3 py-1 text-body-sm text-phosphor-green">
+                ROM BIOS v4.2 // INITIALIZED // ALL SYSTEMS NOMINAL
+              </div>
+              <h1 class="font-headline text-display-lg text-amber uppercase amber-glow tracking-tight leading-none" data-design-text-token="display-lg">
+                ALEXANDER CHEN
+              </h1>
+              <p class="font-headline text-headline-md text-dark-on-surface/90 font-medium">
+                Senior Full-Stack Engineer &amp; Distributed Systems Craftsman
+              </p>
+              <div class="border-l-2 border-amber/60 pl-3 py-1 space-y-1 text-body-sm text-dark-on-surface/80 font-mono">
+                <p>&gt; SPECIALTY: High-throughput Go/Rust backends, real-time distributed architecture, resilient browser software.</p>
+                <p>&gt; LOCATION: San Francisco, CA // REMOTE AVAILABLE</p>
+                <p>&gt; MOTTO: &#34;Boring architecture, reliable uptime, zero generic bloat.&#34;</p>
+              </div>
+            </div>
+
+            <!-- Wallpaper Bottom Desktop Icons & Hint -->
+            <div class="flex flex-wrap items-end justify-between border-t border-amber/20 pt-4 text-body-sm text-amber-dim font-mono">
+              <div class="flex items-center gap-6 pointer-events-auto">
+                <button onclick="openWindow(&#39;projects&#39;)" class="flex flex-col items-center gap-1 group text-center">
+                  <div class="w-10 h-10 border border-amber/60 bg-[#1A1710] flex items-center justify-center group-hover:bg-amber group-hover:text-dark-on-primary">
+                    <span class="material-symbols-outlined text-lg">folder</span>
+                  </div>
+                  <span class="text-xs group-hover:text-amber">PROJECTS.DIR</span>
+                </button>
+                <button onclick="openWindow(&#39;experience&#39;)" class="flex flex-col items-center gap-1 group text-center">
+                  <div class="w-10 h-10 border border-amber/60 bg-[#1A1710] flex items-center justify-center group-hover:bg-amber group-hover:text-dark-on-primary">
+                    <span class="material-symbols-outlined text-lg">history_edu</span>
+                  </div>
+                  <span class="text-xs group-hover:text-amber">CAREER.LOG</span>
+                </button>
+                <button onclick="openWindow(&#39;techstack&#39;)" class="flex flex-col items-center gap-1 group text-center">
+                  <div class="w-10 h-10 border border-amber/60 bg-[#1A1710] flex items-center justify-center group-hover:bg-amber group-hover:text-dark-on-primary">
+                    <span class="material-symbols-outlined text-lg">memory</span>
+                  </div>
+                  <span class="text-xs group-hover:text-amber">SYSTEM_RAM</span>
+                </button>
+                <button onclick="openWindow(&#39;contact&#39;)" class="flex flex-col items-center gap-1 group text-center">
+                  <div class="w-10 h-10 border border-phosphor-green/60 bg-[#1A1710] flex items-center justify-center text-phosphor-green group-hover:bg-phosphor-green group-hover:text-dark-on-primary">
+                    <span class="material-symbols-outlined text-lg">terminal</span>
+                  </div>
+                  <span class="text-xs text-phosphor-green">COMMS_LINK</span>
+                </button>
+              </div>
+
+              <div class="text-right">
+                <span class="text-xs">&gt; TIP: Use physical keyboard or click keys below to transmit.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ACTIVE APPLICATION WINDOWS (Can be opened from top bar or icons) -->
+
+          <!-- WINDOW 1: ABOUT SECTION -->
+          <div id="win-about" class="app-window hidden relative z-20 max-w-xl mx-auto my-auto w-full border-2 border-amber bg-[#12110D] shadow-2xl">
+            <div class="bg-amber text-dark-on-primary px-3 py-1.5 flex items-center justify-between font-headline font-bold text-body-sm">
+              <div class="flex items-center gap-2">
+                <span class="inline-block w-2.5 h-2.5 bg-dark-surface"></span>
+                <span>DOSSIER://ABOUT_ME.TXT</span>
+              </div>
+              <button onclick="closeWindow(&#39;about&#39;)" class="px-2 py-0.5 bg-dark-surface text-amber hover:bg-black font-mono text-xs">[CLOSE X]</button>
+            </div>
+            <div class="p-5 font-body text-body-md text-dark-on-surface space-y-4 max-h-[380px] overflow-y-auto retro-scroll">
+              <div class="border-b border-amber/30 pb-3">
+                <h2 class="text-amber font-headline text-headline-md mb-1">&gt; WHO AM I?</h2>
+                <p class="text-body-sm leading-relaxed">
+                  I&#39;m a full-stack engineer with 8+ years building resilient software systems. I avoid modern AI fluff and brittle boilerplate. I value deep systems understanding—from Linux kernels and concurrency primitives to responsive layout rendering engines.
+                </p>
+              </div>
+              <div class="space-y-2 text-body-sm">
+                <p><span class="text-amber">&gt; Core Values:</span> Simplicity over complexity, deterministic tests, low latency, readable git commits.</p>
+                <p><span class="text-amber">&gt; Background:</span> B.S. in Computer Science, UC Berkeley. Former lead engineer at fintech and high-scale infrastructure startups.</p>
+                <p><span class="text-amber">&gt; Hobbies:</span> Vintage mechanical keyboard restorations, 6502 assembly, cycling, and analog synths.</p>
+              </div>
+              <div class="pt-2 flex justify-end">
+                <button onclick="openWindow(&#39;experience&#39;)" class="px-3 py-1 bg-amber text-dark-on-primary text-body-sm font-bold">&gt; READ_WORK_HISTORY &gt;&gt;</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- WINDOW 2: WORK EXPERIENCE -->
+          <div id="win-experience" class="app-window hidden relative z-20 max-w-2xl mx-auto my-auto w-full border-2 border-amber bg-[#12110D] shadow-2xl">
+            <div class="bg-amber text-dark-on-primary px-3 py-1.5 flex items-center justify-between font-headline font-bold text-body-sm">
+              <div class="flex items-center gap-2">
+                <span class="inline-block w-2.5 h-2.5 bg-dark-surface"></span>
+                <span>CAREER://LOG_RECORD.DAT</span>
+              </div>
+              <button onclick="closeWindow(&#39;experience&#39;)" class="px-2 py-0.5 bg-dark-surface text-amber hover:bg-black font-mono text-xs">[CLOSE X]</button>
+            </div>
+            <div class="p-5 font-body text-body-sm text-dark-on-surface space-y-4 max-h-[390px] overflow-y-auto retro-scroll">
+              
+              <!-- Role 1 -->
+              <div class="border-l-2 border-amber pl-3 space-y-1">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-headline text-headline-md text-amber">STAFF SOFTWARE ENGINEER @ VECTOR LABS</h3>
+                  <span class="text-amber-dim font-mono">2022 - PRESENT</span>
+                </div>
+                <p class="text-dark-on-surface/80">Led architecture of real-time streaming ingestion cluster handling 45M daily events with 99.995% uptime.</p>
+                <ul class="list-disc list-inside text-dark-on-surface/70 space-y-0.5 pl-1">
+                  <li>Migrated legacy monolithic services to Go microservices, reducing p99 latency from 320ms to 24ms.</li>
+                  <li>Mentored team of 7 senior engineers and established architecture review board.</li>
+                </ul>
+              </div>
+
+              <!-- Role 2 -->
+              <div class="border-l-2 border-amber/60 pl-3 space-y-1">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-headline text-headline-md text-amber">SENIOR FULL-STACK DEVELOPER @ CLOUDSCALE</h3>
+                  <span class="text-amber-dim font-mono">2019 - 2022</span>
+                </div>
+                <p class="text-dark-on-surface/80">Developed customer-facing management console and orchestration control plane.</p>
+                <ul class="list-disc list-inside text-dark-on-surface/70 space-y-0.5 pl-1">
+                  <li>Architected TypeScript/React UI state layer reducing initial bundle size by 48%.</li>
+                  <li>Implemented distributed WebSocket push service supporting 120,000 concurrent subscribers.</li>
+                </ul>
+              </div>
+
+              <!-- Role 3 -->
+              <div class="border-l-2 border-amber/40 pl-3 space-y-1">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-headline text-headline-md text-amber">SOFTWARE ENGINEER @ APEX SYSTEMS</h3>
+                  <span class="text-amber-dim font-mono">2017 - 2019</span>
+                </div>
+                <p class="text-dark-on-surface/80">Engineered RESTful APIs, PostgreSQL query optimizations, and CI/CD pipelines.</p>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- WINDOW 3: PROJECTS -->
+          <div id="win-projects" class="app-window hidden relative z-20 max-w-2xl mx-auto my-auto w-full border-2 border-amber bg-[#12110D] shadow-2xl">
+            <div class="bg-amber text-dark-on-primary px-3 py-1.5 flex items-center justify-between font-headline font-bold text-body-sm">
+              <div class="flex items-center gap-2">
+                <span class="inline-block w-2.5 h-2.5 bg-dark-surface"></span>
+                <span>PROJECTS://CATALOGUE.DIR</span>
+              </div>
+              <button onclick="closeWindow(&#39;projects&#39;)" class="px-2 py-0.5 bg-dark-surface text-amber hover:bg-black font-mono text-xs">[CLOSE X]</button>
+            </div>
+            <div class="p-5 font-body text-body-sm text-dark-on-surface space-y-4 max-h-[390px] overflow-y-auto retro-scroll">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                
+                <!-- Project 1 -->
+                <div class="border border-amber/40 bg-[#16140E] p-3 rounded-sm flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between mb-1">
+                      <h4 class="font-headline font-bold text-amber">&gt; KRONOS_RAFT</h4>
+                      <span class="text-xs text-phosphor-green font-mono">[OPEN SOURCE]</span>
+                    </div>
+                    <p class="text-xs text-dark-on-surface/80 mb-3">
+                      Distributed consensus engine in Go implementing the Raft protocol with zero-copy WAL and snapshotting.
+                    </p>
+                  </div>
+                  <div class="border-t border-amber/20 pt-2 flex items-center justify-between text-xs">
+                    <span class="text-amber-dim">Go / Protobuf / Raft</span>
+                    <a href="#" class="text-amber underline hover:bg-amber hover:text-dark-on-primary px-1">SRC_REPO &gt;</a>
+                  </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="border border-amber/40 bg-[#16140E] p-3 rounded-sm flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between mb-1">
+                      <h4 class="font-headline font-bold text-amber">&gt; APERTURE_DB</h4>
+                      <span class="text-xs text-phosphor-green font-mono">[LIVE PROD]</span>
+                    </div>
+                    <p class="text-xs text-dark-on-surface/80 mb-3">
+                      LSM-tree key-value storage engine in Rust with Bloom filters, compression, and concurrent memtables.
+                    </p>
+                  </div>
+                  <div class="border-t border-amber/20 pt-2 flex items-center justify-between text-xs">
+                    <span class="text-amber-dim">Rust / SIMD / RocksDB</span>
+                    <a href="#" class="text-amber underline hover:bg-amber hover:text-dark-on-primary px-1">SRC_REPO &gt;</a>
+                  </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="border border-amber/40 bg-[#16140E] p-3 rounded-sm flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between mb-1">
+                      <h4 class="font-headline font-bold text-amber">&gt; RETRO_CANVAS_OS</h4>
+                      <span class="text-xs text-phosphor-green font-mono">[WEB APP]</span>
+                    </div>
+                    <p class="text-xs text-dark-on-surface/80 mb-3">
+                      A lightweight desktop environment running inside browser canvas with window tiling, shell emulator, and audio synthesis.
+                    </p>
+                  </div>
+                  <div class="border-t border-amber/20 pt-2 flex items-center justify-between text-xs">
+                    <span class="text-amber-dim">TypeScript / WebGL / Canvas</span>
+                    <a href="#" class="text-amber underline hover:bg-amber hover:text-dark-on-primary px-1">SRC_REPO &gt;</a>
+                  </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="border border-amber/40 bg-[#16140E] p-3 rounded-sm flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between mb-1">
+                      <h4 class="font-headline font-bold text-amber">&gt; BYTE_PROFILER</h4>
+                      <span class="text-xs text-phosphor-green font-mono">[CLI TOOL]</span>
+                    </div>
+                    <p class="text-xs text-dark-on-surface/80 mb-3">
+                      Zero-overhead Linux eBPF execution tracer for profiling CPU cycles and memory allocations in production clusters.
+                    </p>
+                  </div>
+                  <div class="border-t border-amber/20 pt-2 flex items-center justify-between text-xs">
+                    <span class="text-amber-dim">C / eBPF / Python</span>
+                    <a href="#" class="text-amber underline hover:bg-amber hover:text-dark-on-primary px-1">SRC_REPO &gt;</a>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- WINDOW 4: TECH STACK -->
+          <div id="win-techstack" class="app-window hidden relative z-20 max-w-xl mx-auto my-auto w-full border-2 border-amber bg-[#12110D] shadow-2xl">
+            <div class="bg-amber text-dark-on-primary px-3 py-1.5 flex items-center justify-between font-headline font-bold text-body-sm">
+              <div class="flex items-center gap-2">
+                <span class="inline-block w-2.5 h-2.5 bg-dark-surface"></span>
+                <span>SYSTEM_SPECS://TECH_STACK.CFG</span>
+              </div>
+              <button onclick="closeWindow(&#39;techstack&#39;)" class="px-2 py-0.5 bg-dark-surface text-amber hover:bg-black font-mono text-xs">[CLOSE X]</button>
+            </div>
+            <div class="p-5 font-body text-body-sm text-dark-on-surface space-y-4 max-h-[380px] overflow-y-auto retro-scroll">
+              <div>
+                <h4 class="font-headline text-amber text-sm font-bold mb-2">&gt; BACKEND &amp; SYSTEMS</h4>
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                  <div class="border border-amber/30 p-2 bg-[#17150F]">Go (Golang) — Concurrency, Goroutines</div>
+                  <div class="border border-amber/30 p-2 bg-[#17150F]">Rust — Memory safety, CLI, Low-level</div>
+                  <div class="border border-amber/30 p-2 bg-[#17150F]">Node.js / Bun — High IO services</div>
+                  <div class="border border-amber/30 p-2 bg-[#17150F]">gRPC, Protobuf, WebSockets</div>
+                </div>
+              </div>
+
+              <div>
+                <h4 class="font-headline text-amber text-sm font-bold mb-2">&gt; STORAGE &amp; INFRASTRUCTURE</h4>
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                  <div class="border border-amber/30 p-2 bg-[#17150F]">PostgreSQL — Indexes, WAL, replication</div>
+                  <div class="border border-amber/30 p-2 bg-[#17150F]">Redis — Caching, Pub/Sub, Lua scripting</div>
+                  <div class="border border-amber/30 p-2 bg-[#17150F]">Kafka &amp; RabbitMQ — Event streaming</div>
+                  <div class="border border-amber/30 p-2 bg-[#17150F]">Docker, Kubernetes, Terraform</div>
+                </div>
+              </div>
+
+              <div>
+                <h4 class="font-headline text-amber text-sm font-bold mb-2">&gt; FRONTEND &amp; UI CRAFT</h4>
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                  <div class="border border-amber/30 p-2 bg-[#17150F]">TypeScript &amp; Modern JavaScript</div>
+                  <div class="border border-amber/30 p-2 bg-[#17150F]">React, Next.js, HTML5 Canvas, WebGL</div>
+                  <div class="border border-amber/30 p-2 bg-[#17150F]">Tailwind CSS, Web Audio API</div>
+                  <div class="border border-amber/30 p-2 bg-[#17150F]">Performance &amp; Web Vitals Optimization</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- WINDOW 5: CONTACT / REACH OUT TRANSMITTER -->
+          <div id="win-contact" class="app-window relative z-20 max-w-xl mx-auto my-auto w-full border-2 border-phosphor-green bg-[#0E120E] shadow-2xl">
+            <div class="bg-phosphor-green text-dark-on-primary px-3 py-1.5 flex items-center justify-between font-headline font-bold text-body-sm">
+              <div class="flex items-center gap-2">
+                <span class="inline-block w-2.5 h-2.5 bg-dark-surface"></span>
+                <span>COMMS_LINK://REACH_OUT.SH</span>
+              </div>
+              <button onclick="closeWindow(&#39;contact&#39;)" class="px-2 py-0.5 bg-dark-surface text-phosphor-green hover:bg-black font-mono text-xs">[CLOSE X]</button>
+            </div>
+            <div class="p-5 font-body text-body-sm text-dark-on-surface space-y-4">
+              <div class="border-b border-phosphor-green/30 pb-2 text-xs text-phosphor-green">
+                <p>&gt; READY FOR TRANSMISSION TO: alexander.chen.dev@retro-mail.com</p>
+                <p>&gt; Type via your physical keyboard or click the mechanical keys below!</p>
+              </div>
+
+              <div class="space-y-3 font-mono">
+                <div>
+                  <label class="block text-xs text-amber mb-1">&gt; SENDER_NAME_OR_EMAIL:</label>
+                  <input type="text" id="senderInput" placeholder="e.g. Sarah Connor / recruiter@tech.io" class="w-full bg-[#080A08] border border-phosphor-green/50 text-phosphor-green px-3 py-1.5 text-xs focus:outline-none focus:border-phosphor-green focus:ring-1 focus:ring-phosphor-green">
+                </div>
+                <div>
+                  <label class="block text-xs text-amber mb-1">&gt; TRANSMISSION_PAYLOAD (MESSAGE):</label>
+                  <div class="relative">
+                    <textarea id="messageBuffer" rows="4" placeholder="Start typing... notice the keys light up on the keyboard dock below!" class="w-full bg-[#080A08] border border-phosphor-green/50 text-phosphor-green p-3 text-xs focus:outline-none focus:border-phosphor-green focus:ring-1 focus:ring-phosphor-green resize-none retro-scroll"></textarea>
+                    <div id="liveKeystrokeIndicator" class="absolute right-2 bottom-2 text-xs text-amber font-mono bg-dark-surface/90 px-1 border border-amber/40">
+                      KEY: <span id="lastKeyBadge" class="text-phosphor-green">NONE</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-2 flex items-center justify-between border-t border-phosphor-green/30">
+                <div class="flex items-center gap-2 text-xs text-phosphor-green font-mono">
+                  <span class="inline-block w-2 h-2 bg-phosphor-green rounded-full animate-ping"></span>
+                  <span>BUFFER READY</span>
+                </div>
+                <div class="flex gap-2">
+                  <button type="button" onclick="clearMessageBuffer()" class="px-3 py-1 border border-amber/50 text-amber text-xs hover:bg-amber/20">
+                    CLEAR_BUFFER
+                  </button></div>
+                  <button type="button" onclick="sendTransmission()" class="px-4 py-1.5 bg-phosphor-green text-[#0A100A] font-bold text-xs hover:bg-phosphor-green/90 active:scale-95 transition-all">
+                    TRANSMIT_SIGNAL &gt;
+                  </button>
+                </div>
+              </div>
+              <div id="transmissionSuccess" class="hidden text-xs text-phosphor-green font-mono p-2 border border-phosphor-green bg-phosphor-green/10">
+                &gt;&gt; SIGNAL DISPATCHED SUCCESSFULLY! Response will arrive in your inbox.
+              </div>
+            </div>
+          </main></div>
+
+        
+
+        <!-- CRT BOTTOM STATUS BAR -->
+        <footer class="bg-[#1C1914] border-t border-amber/30 px-3 py-1 flex items-center justify-between text-body-sm font-mono text-amber-dim z-30 select-none">
+          <div class="flex items-center gap-4 text-xs">
+            <span>MEM: 640KB RAM</span>
+            <span class="hidden sm:inline">IRQ: 07</span>
+            <span>DISPLAY: 80x25 AMBER CRT</span>
+          </div>
+          <div class="flex items-center gap-3 text-xs">
+            <span class="text-phosphor-green flex items-center gap-1">
+              <span class="inline-block w-1.5 h-1.5 rounded-full bg-phosphor-green animate-pulse"></span>
+              CPU: 4.77 MHz
+            </span>
+            <span class="text-amber">PORT 80: LISTENING</span>
+          </div>
+        </footer>
+
+      </div> <!-- /CRT DISPLAY SCREEN -->
+
+    </div> <!-- /TOP SECTION -->
+
+
+    <!-- MIDDLE SECTION: RETRO WORKSTATION HARDWARE BADGE & FLOPPY DRIVES -->
+    <div class="flex flex-wrap items-center justify-between px-4 py-2 border-t border-b border-[#B8AC93] bg-[#CFC4AE] text-key-dark">
+      <!-- Hardware Manufacturer Plate -->
+      <div class="flex items-center gap-3">
+        <div class="border-2 border-key-dark/70 bg-[#28251E] text-amber px-3 py-1 font-headline font-bold tracking-widest text-xs flex items-center gap-2">
+          <span class="w-2 h-2 bg-phosphor-green rounded-none"></span>
+          <span>STITCH MODEL VT-2026 // WORKSTATION</span>
+        </div>
+        <span class="text-xs font-mono text-key-dark/80 hidden sm:inline">SERIAL NO. 08492-REV.B</span>
+      </div>
+
+      <!-- Floppy Drive 3.5" Bays with Activity LEDs -->
+      <div class="flex items-center gap-6">
+        <!-- Drive A: System Disk -->
+        <div class="flex items-center gap-2 bg-[#2D2A23] p-1.5 rounded border border-[#6B6250]">
+          <span class="text-[10px] font-mono text-amber font-bold">DRIVE A:</span>
+          <div class="w-16 h-1.5 bg-black border border-[#403B31]"></div>
+          <span id="ledDriveA" class="w-2 h-2 rounded-full bg-[#104010] border border-black" title="Drive A Activity"></span>
+        </div>
+
+        <!-- Drive B: User Projects -->
+        <div class="flex items-center gap-2 bg-[#2D2A23] p-1.5 rounded border border-[#6B6250]">
+          <span class="text-[10px] font-mono text-amber font-bold">DRIVE B:</span>
+          <div class="w-16 h-1.5 bg-black border border-[#403B31]"></div>
+          <span id="ledDriveB" class="w-2 h-2 rounded-full bg-[#104010] border border-black" title="Drive B Activity"></span>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- BOTTOM SECTION: PHYSICAL TACTILE MECHANICAL KEYBOARD DOCK -->
+    <div class="bg-[#C8BD9F] p-4 md:p-5 rounded-lg border-2 border-[#A89D85] shadow-inner flex flex-col gap-2">
+      <div class="flex items-center justify-between pb-1 border-b border-[#B0A58D] text-xs font-mono text-[#544E3F]">
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-[#383329]">&gt; INTEGRATED MECHANICAL KEYBOARD (60% VINTAGE LAYOUT)</span>
+          <span class="hidden md:inline text-amber-dim font-bold">// CLICK ANY KEY OR TYPE ON YOUR PHYSICAL KEYBOARD</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="flex items-center gap-1">
+            <span id="capsLed" class="w-2 h-2 rounded-full bg-[#2E2818] border border-black"></span>
+            CAPS
+          </span>
+          <span class="flex items-center gap-1">
+            <span id="scrollLed" class="w-2 h-2 rounded-full bg-[#2E2818] border border-black"></span>
+            SCROLL
+          </span>
+        </div>
+      </div>
+
+      <!-- KEYBOARD MATRIX CONTAINER -->
+      <div id="keyboardMatrix" class="flex flex-col gap-1.5 pt-2 select-none">
+        
+        <!-- ROW 1: NUMBER ROW -->
+        <div class="flex gap-1 justify-center w-full">
+          <div class="keycap keycap-dark h-9 w-10 flex flex-col items-center justify-center text-xs font-mono font-bold cursor-pointer" data-key="`">~<br>`</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex flex-col items-center justify-center text-xs font-mono font-bold cursor-pointer" data-key="1">!<br>1</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex flex-col items-center justify-center text-xs font-mono font-bold cursor-pointer" data-key="2">@<br>2</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex flex-col items-center justify-center text-xs font-mono font-bold cursor-pointer" data-key="3">#<br>3</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex flex-col items-center justify-center text-xs font-mono font-bold cursor-pointer" data-key="4">$<br>4</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex flex-col items-center justify-center text-xs font-mono font-bold cursor-pointer" data-key="5">%<br>5</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex flex-col items-center justify-center text-xs font-mono font-bold cursor-pointer" data-key="6">^<br>6</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex flex-col items-center justify-center text-xs font-mono font-bold cursor-pointer" data-key="7">&amp;<br>7</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex flex-col items-center justify-center text-xs font-mono font-bold cursor-pointer" data-key="8">*<br>8</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex flex-col items-center justify-center text-xs font-mono font-bold cursor-pointer" data-key="9">(<br>9</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex flex-col items-center justify-center text-xs font-mono font-bold cursor-pointer" data-key="0">)<br>0</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex flex-col items-center justify-center text-xs font-mono font-bold cursor-pointer" data-key="-">_<br>-</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex flex-col items-center justify-center text-xs font-mono font-bold cursor-pointer" data-key="=">+<br>=</div>
+          <div class="keycap keycap-dark h-9 w-16 flex items-center justify-center text-xs font-mono font-bold cursor-pointer" data-key="Backspace">BACK</div>
+        </div>
+
+        <!-- ROW 2: QWERTY ROW -->
+        <div class="flex gap-1 justify-center w-full">
+          <div class="keycap keycap-dark h-9 w-14 flex items-center justify-center text-xs font-mono font-bold cursor-pointer" data-key="Tab">TAB</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex items-center justify-center text-sm font-mono font-bold cursor-pointer" data-key="q">Q</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex items-center justify-center text-sm font-mono font-bold cursor-pointer" data-key="w">W</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex items-center justify-center text-sm font-mono font-bold cursor-pointer" data-key="e">E</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex items-center justify-center text-sm font-mono font-bold cursor-pointer" data-key="r">R</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex items-center justify-center text-sm font-mono font-bold cursor-pointer" data-key="t">T</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex items-center justify-center text-sm font-mono font-bold cursor-pointer" data-key="y">Y</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex items-center justify-center text-sm font-mono font-bold cursor-pointer" data-key="u">U</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex items-center justify-center text-sm font-mono font-bold cursor-pointer" data-key="i">I</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex items-center justify-center text-sm font-mono font-bold cursor-pointer" data-key="o">O</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex items-center justify-center text-sm font-mono font-bold cursor-pointer" data-key="p">P</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex items-center justify-center text-xs font-mono font-bold cursor-pointer" data-key="[">{<br>[</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex items-center justify-center text-xs font-mono font-bold cursor-pointer" data-key="]">}<br>]</div>
+          <div class="keycap keycap-dark h-9 w-12 flex items-center justify-center text-xs font-mono font-bold cursor-pointer" data-key="\">|<br>\</div>
+        </div>
+
+        <!-- ROW 3: ASDF ROW -->
+        <div class="flex gap-1 justify-center w-full">
+          <div class="keycap keycap-dark h-9 w-16 flex items-center justify-center text-xs font-mono font-bold cursor-pointer" data-key="CapsLock">CAPS</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex items-center justify-center text-sm font-mono font-bold cursor-pointer" data-key="a">A</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex items-center justify-center text-sm font-mono font-bold cursor-pointer" data-key="s">S</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex items-center justify-center text-sm font-mono font-bold cursor-pointer" data-key="d">D</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex items-center justify-center text-sm font-mono font-bold cursor-pointer" data-key="f">F</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex items-center justify-center text-sm font-mono font-bold cursor-pointer" data-key="g">G</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex items-center justify-center text-sm font-mono font-bold cursor-pointer" data-key="h">H</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex items-center justify-center text-sm font-mono font-bold cursor-pointer" data-key="j">J</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex items-center justify-center text-sm font-mono font-bold cursor-pointer" data-key="k">K</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex items-center justify-center text-sm font-mono font-bold cursor-pointer" data-key="l">L</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex items-center justify-center text-xs font-mono font-bold cursor-pointer" data-key=";">:<br>;</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex items-center justify-center text-xs font-mono font-bold cursor-pointer" data-key="&#39;">&#34;<br>&#39;</div>
+          <div class="keycap keycap-amber h-9 w-20 flex items-center justify-center text-xs font-mono font-bold cursor-pointer" data-key="Enter">RETURN</div>
+        </div>
+
+        <!-- ROW 4: ZXCV ROW -->
+        <div class="flex gap-1 justify-center w-full">
+          <div class="keycap keycap-dark h-9 w-20 flex items-center justify-center text-xs font-mono font-bold cursor-pointer" data-key="Shift">SHIFT</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex items-center justify-center text-sm font-mono font-bold cursor-pointer" data-key="z">Z</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex items-center justify-center text-sm font-mono font-bold cursor-pointer" data-key="x">X</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex items-center justify-center text-sm font-mono font-bold cursor-pointer" data-key="c">C</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex items-center justify-center text-sm font-mono font-bold cursor-pointer" data-key="v">V</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex items-center justify-center text-sm font-mono font-bold cursor-pointer" data-key="b">B</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex items-center justify-center text-sm font-mono font-bold cursor-pointer" data-key="n">N</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex items-center justify-center text-sm font-mono font-bold cursor-pointer" data-key="m">M</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex items-center justify-center text-xs font-mono font-bold cursor-pointer" data-key=",">&lt;<br>,</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex items-center justify-center text-xs font-mono font-bold cursor-pointer" data-key=".">&gt; <br>.</div>
+          <div class="keycap h-9 flex-1 max-w-[56px] flex items-center justify-center text-xs font-mono font-bold cursor-pointer" data-key="/">?<br>/</div>
+          <div class="keycap keycap-dark h-9 w-24 flex items-center justify-center text-xs font-mono font-bold cursor-pointer" data-key="Shift">SHIFT</div>
+        </div>
+
+        <!-- ROW 5: SPACEBAR ROW -->
+        <div class="flex gap-1 justify-center w-full">
+          <div class="keycap keycap-dark h-9 w-14 flex items-center justify-center text-xs font-mono font-bold cursor-pointer" data-key="Control">CTRL</div>
+          <div class="keycap keycap-dark h-9 w-12 flex items-center justify-center text-xs font-mono font-bold cursor-pointer" data-key="Alt">ALT</div>
+          <div class="keycap keycap-amber h-9 w-12 flex items-center justify-center text-xs font-mono font-bold cursor-pointer" data-key="Meta">SYS</div>
+          <!-- SPACEBAR (Wide) -->
+          <div class="keycap h-9 flex-1 max-w-[380px] flex items-center justify-center text-xs font-mono font-bold cursor-pointer" data-key=" ">
+            <span class="text-[10px] text-key-dark/50">SPACEBAR</span>
+          </div>
+          <div class="keycap keycap-dark h-9 w-12 flex items-center justify-center text-xs font-mono font-bold cursor-pointer" data-key="Alt">ALT</div>
+          <div class="keycap keycap-dark h-9 w-12 flex items-center justify-center text-xs font-mono font-bold cursor-pointer" data-key="Fn">FN</div>
+          <div class="keycap keycap-dark h-9 w-12 flex items-center justify-center text-xs font-mono font-bold cursor-pointer" data-key="Control">CTRL</div>
+        </div>
+
+      </div>
+    </div> <!-- /BOTTOM KEYBOARD SECTION -->
+
+   <!-- /HARDWARE CASE -->
+
+
+  <!-- SOUND SYNTHESIS & INTERACTION SCRIPTS -->
+  <script>
+    // Web Audio Synthesizer for Mechanical Keyboard Clicks
+    let audioCtx = null;
+    function playKeySound() {
+      try {
+        if (!audioCtx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) audioCtx = new AudioContext();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        if (!audioCtx) return;
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(320 + Math.random() * 80, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(80, audioCtx.currentTime + 0.04);
+
+        gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.045);
+      } catch (e) {
+        // Fallback silently if audio restricted
+      }
+    }
+
+    // Drive Activity Flash
+    function flashDriveActivity() {
+      const ledA = document.getElementById('ledDriveA');
+      if (ledA) {
+        ledA.style.backgroundColor = '#33FF33';
+        ledA.style.boxShadow = '0 0 6px #33FF33';
+        setTimeout(() => {
+          ledA.style.backgroundColor = '#104010';
+          ledA.style.boxShadow = 'none';
+        }, 120);
+      }
+    }
+
+    // Window Management (Retro OS Desktop)
+    const windowIds = ['about', 'experience', 'projects', 'techstack', 'contact'];
+
+    function openWindow(name) {
+      windowIds.forEach(id => {
+        const el = document.getElementById('win-' + id);
+        const navBtn = document.getElementById('nav-' + id);
+        if (id === name) {
+          el.classList.remove('hidden');
+          if (navBtn) {
+            navBtn.classList.add('bg-amber', 'text-dark-on-primary');
+          }
+        } else {
+          el.classList.add('hidden');
+          if (navBtn) {
+            navBtn.classList.remove('bg-amber', 'text-dark-on-primary');
+          }
+        }
+      });
+      flashDriveActivity();
+      playKeySound();
+    }
+
+    function closeWindow(name) {
+      const el = document.getElementById('win-' + name);
+      if (el) el.classList.add('hidden');
+      const navBtn = document.getElementById('nav-' + name);
+      if (navBtn) {
+        navBtn.classList.remove('bg-amber', 'text-dark-on-primary');
+      }
+      playKeySound();
+    }
+
+    // Keyboard Key Highlight & Typing Sync
+    function highlightKeyElement(keyStr) {
+      const badge = document.getElementById('lastKeyBadge');
+      if (badge) badge.innerText = keyStr.toUpperCase();
+
+      // Find matching keycap in DOM
+      const keycaps = document.querySelectorAll('.keycap');
+      keycaps.forEach(cap => {
+        const target = cap.getAttribute('data-key');
+        if (target && target.toLowerCase() === keyStr.toLowerCase()) {
+          cap.classList.add('key-active');
+          setTimeout(() => {
+            cap.classList.remove('key-active');
+          }, 140);
+        }
+      });
+      playKeySound();
+      flashDriveActivity();
+    }
+
+    // Physical Keyboard Listener
+    window.addEventListener('keydown', (e) => {
+      highlightKeyElement(e.key);
+
+      // If user is not focused on an input/textarea and presses keys, route to messageBuffer
+      const activeEl = document.activeElement;
+      const isInput = activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA');
+
+      if (!isInput && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        // Open the reach-out comms window if it isn't open yet
+        const contactWin = document.getElementById('win-contact');
+        if (contactWin && contactWin.classList.contains('hidden')) {
+          openWindow('contact');
+        }
+        const buffer = document.getElementById('messageBuffer');
+        if (buffer) {
+          buffer.value += e.key;
+          buffer.scrollTop = buffer.scrollHeight;
+        }
+      }
+    });
+
+    // Clicking Keycaps with Mouse/Tap
+    document.querySelectorAll('.keycap').forEach(cap => {
+      cap.addEventListener('click', () => {
+        const key = cap.getAttribute('data-key');
+        if (key) {
+          highlightKeyElement(key);
+          const buffer = document.getElementById('messageBuffer');
+          if (buffer) {
+            if (key === 'Backspace') {
+              buffer.value = buffer.value.slice(0, -1);
+            } else if (key === 'Enter') {
+              buffer.value += '\n';
+            } else if (key === ' ') {
+              buffer.value += ' ';
+            } else if (key.length === 1) {
+              buffer.value += key;
+            }
+            buffer.scrollTop = buffer.scrollHeight;
+          }
+        }
+      });
+    });
+
+    // Transmission & Buffer Helpers
+    function clearMessageBuffer() {
+      const buffer = document.getElementById('messageBuffer');
+      if (buffer) buffer.value = '';
+      const success = document.getElementById('transmissionSuccess');
+      if (success) success.classList.add('hidden');
+      playKeySound();
+    }
+
+    function sendTransmission() {
+      const buffer = document.getElementById('messageBuffer');
+      const sender = document.getElementById('senderInput');
+      const success = document.getElementById('transmissionSuccess');
+      if (buffer && buffer.value.trim().length > 0) {
+        if (success) {
+          success.classList.remove('hidden');
+          flashDriveActivity();
+          setTimeout(flashDriveActivity, 150);
+          setTimeout(flashDriveActivity, 300);
+        }
+      } else {
+        alert("Please enter a message or type on the keyboard before transmitting.");
+      }
+      playKeySound();
+    }
+
+    // Clock Updater
+    function updateClock() {
+      const clockEl = document.getElementById('liveClock');
+      if (clockEl) {
+        const now = new Date();
+        clockEl.innerText = now.toTimeString().split(' ')[0];
+      }
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+
+
+</body></html>
