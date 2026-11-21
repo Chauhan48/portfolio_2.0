@@ -68,7 +68,7 @@ export function MobileTabView({
               className="border border-amber/40 bg-[#15130D] p-1.5 flex flex-col items-center gap-1 active:bg-amber active:text-black cursor-pointer transition-colors"
             >
               <User size={14} className="text-amber" />
-              <span>ABOUT</span>
+              <span className="truncate w-full">ABOUT</span>
             </button>
             <button
               type="button"
@@ -76,7 +76,7 @@ export function MobileTabView({
               className="border border-amber/40 bg-[#15130D] p-1.5 flex flex-col items-center gap-1 active:bg-amber active:text-black cursor-pointer transition-colors"
             >
               <History size={14} className="text-amber" />
-              <span>CAREER</span>
+              <span className="truncate w-full">EXP_LOG</span>
             </button>
             <button
               type="button"
@@ -84,7 +84,7 @@ export function MobileTabView({
               className="border border-amber/40 bg-[#15130D] p-1.5 flex flex-col items-center gap-1 active:bg-amber active:text-black cursor-pointer transition-colors"
             >
               <Folder size={14} className="text-amber" />
-              <span>PROJECTS</span>
+              <span className="truncate w-full">ARCHIVE</span>
             </button>
             <button
               type="button"
@@ -92,7 +92,7 @@ export function MobileTabView({
               className="border border-phosphor-green/50 bg-[#15130D] text-phosphor-green p-1.5 flex flex-col items-center gap-1 active:bg-phosphor-green active:text-black cursor-pointer transition-colors"
             >
               <Terminal size={14} className="text-phosphor-green" />
-              <span>CONTACT</span>
+              <span className="truncate w-full">ESTABLISH_LINK</span>
             </button>
           </div>
         </div>
@@ -101,9 +101,24 @@ export function MobileTabView({
       {/* VIEW: ABOUT */}
       {activeTab === "about" && (
         <div className="space-y-3">
-          <div className="bg-amber text-[#141002] px-2 py-0.5 font-bold font-headline text-[11px] uppercase flex justify-between">
-            <span>DOSSIER://ABOUT.TXT</span>
-            <span>[OK]</span>
+          <div className="bg-amber text-[#141002] px-2 py-1 font-bold font-headline text-[11px] uppercase flex items-center justify-between gap-2 min-w-0 select-none">
+            <div className="flex items-center gap-1.5 min-w-0 flex-1">
+              <span className="inline-block w-2 h-2 bg-[#0A100A] shrink-0" />
+              <span className="tracking-wide font-mono truncate min-w-0" title="DOSSIER://ABOUT.TXT">
+                DOSSIER://ABOUT.TXT
+              </span>
+            </div>
+            <div className="flex items-center gap-1.5 shrink-0 font-mono text-[10px]">
+              <span className="opacity-75 hidden sm:inline">[OK]</span>
+              <button
+                type="button"
+                onClick={() => onSelectTab("bio")}
+                className="shrink-0 px-1.5 py-0.5 bg-dark-surface text-amber hover:bg-black font-mono text-[10px] transition-colors cursor-pointer select-none"
+                title="Close window and return to SYSTEM_HOME"
+              >
+                [CLOSE X]
+              </button>
+            </div>
           </div>
           <AboutContent isMobile={true} />
         </div>
@@ -112,9 +127,24 @@ export function MobileTabView({
       {/* VIEW: WORK EXPERIENCE */}
       {activeTab === "experience" && (
         <div className="space-y-3">
-          <div className="bg-amber text-[#141002] px-2 py-0.5 font-bold font-headline text-[11px] uppercase flex justify-between">
-            <span>CAREER://LOG_RECORD.DAT</span>
-            <span>2 RECORDS</span>
+          <div className="bg-amber text-[#141002] px-2 py-1 font-bold font-headline text-[11px] uppercase flex items-center justify-between gap-2 min-w-0 select-none">
+            <div className="flex items-center gap-1.5 min-w-0 flex-1">
+              <span className="inline-block w-2 h-2 bg-[#0A100A] shrink-0" />
+              <span className="tracking-wide font-mono truncate min-w-0" title="CAREER://EXPERIENCE_LOG.DAT">
+                CAREER://EXPERIENCE_LOG.DAT
+              </span>
+            </div>
+            <div className="flex items-center gap-1.5 shrink-0 font-mono text-[10px]">
+              <span className="opacity-75 hidden sm:inline">2 RECORDS</span>
+              <button
+                type="button"
+                onClick={() => onSelectTab("bio")}
+                className="shrink-0 px-1.5 py-0.5 bg-dark-surface text-amber hover:bg-black font-mono text-[10px] transition-colors cursor-pointer select-none"
+                title="Close window and return to SYSTEM_HOME"
+              >
+                [CLOSE X]
+              </button>
+            </div>
           </div>
           <ExperienceContent isMobile={true} />
         </div>
@@ -123,9 +153,24 @@ export function MobileTabView({
       {/* VIEW: PROJECTS */}
       {activeTab === "projects" && (
         <div className="space-y-3">
-          <div className="bg-amber text-[#141002] px-2 py-0.5 font-bold font-headline text-[11px] uppercase flex justify-between">
-            <span>PROJECTS://CATALOGUE.DIR</span>
-            <span>5 APPS</span>
+          <div className="bg-amber text-[#141002] px-2 py-1 font-bold font-headline text-[11px] uppercase flex items-center justify-between gap-2 min-w-0 select-none">
+            <div className="flex items-center gap-1.5 min-w-0 flex-1">
+              <span className="inline-block w-2 h-2 bg-[#0A100A] shrink-0" />
+              <span className="tracking-wide font-mono truncate min-w-0" title="PROJECTS://PROJECT_ARCHIVE.DIR">
+                PROJECTS://PROJECT_ARCHIVE.DIR
+              </span>
+            </div>
+            <div className="flex items-center gap-1.5 shrink-0 font-mono text-[10px]">
+              <span className="opacity-75 hidden sm:inline">5 APPS</span>
+              <button
+                type="button"
+                onClick={() => onSelectTab("bio")}
+                className="shrink-0 px-1.5 py-0.5 bg-dark-surface text-amber hover:bg-black font-mono text-[10px] transition-colors cursor-pointer select-none"
+                title="Close window and return to SYSTEM_HOME"
+              >
+                [CLOSE X]
+              </button>
+            </div>
           </div>
           <ProjectsContent isMobile={true} />
         </div>
@@ -134,9 +179,24 @@ export function MobileTabView({
       {/* VIEW: TECH STACK */}
       {activeTab === "techstack" && (
         <div className="space-y-3">
-          <div className="bg-amber text-[#141002] px-2 py-0.5 font-bold font-headline text-[11px] uppercase flex justify-between">
-            <span>SYSTEM_SPECS://STACK.CFG</span>
-            <span>ACTIVE</span>
+          <div className="bg-amber text-[#141002] px-2 py-1 font-bold font-headline text-[11px] uppercase flex items-center justify-between gap-2 min-w-0 select-none">
+            <div className="flex items-center gap-1.5 min-w-0 flex-1">
+              <span className="inline-block w-2 h-2 bg-[#0A100A] shrink-0" />
+              <span className="tracking-wide font-mono truncate min-w-0" title="SYSTEM_SPECS://TECH_STACK.CFG">
+                SYSTEM_SPECS://TECH_STACK.CFG
+              </span>
+            </div>
+            <div className="flex items-center gap-1.5 shrink-0 font-mono text-[10px]">
+              <span className="opacity-75 hidden sm:inline">ACTIVE</span>
+              <button
+                type="button"
+                onClick={() => onSelectTab("bio")}
+                className="shrink-0 px-1.5 py-0.5 bg-dark-surface text-amber hover:bg-black font-mono text-[10px] transition-colors cursor-pointer select-none"
+                title="Close window and return to SYSTEM_HOME"
+              >
+                [CLOSE X]
+              </button>
+            </div>
           </div>
           <TechStackContent isMobile={true} />
         </div>
@@ -145,9 +205,24 @@ export function MobileTabView({
       {/* VIEW: REACH OUT / CONTACT TRANSMITTER */}
       {activeTab === "contact" && (
         <div className="space-y-2.5">
-          <div className="bg-phosphor-green text-[#0A100A] px-2 py-0.5 font-bold font-headline text-[11px] uppercase flex justify-between items-center">
-            <span>COMMS_LINK://REACH_OUT.SH</span>
-            <span className="animate-pulse">● LIVE</span>
+          <div className="bg-phosphor-green text-[#0A100A] px-2 py-1 font-bold font-headline text-[11px] uppercase flex items-center justify-between gap-2 min-w-0 select-none">
+            <div className="flex items-center gap-1.5 min-w-0 flex-1">
+              <span className="inline-block w-2 h-2 bg-[#0A100A] shrink-0 animate-pulse" />
+              <span className="tracking-wide font-mono truncate min-w-0" title="COMMS_LINK://ESTABLISH_LINK.SH">
+                COMMS_LINK://ESTABLISH_LINK.SH
+              </span>
+            </div>
+            <div className="flex items-center gap-1.5 shrink-0 font-mono text-[10px]">
+              <span className="opacity-80 hidden sm:inline">● LIVE</span>
+              <button
+                type="button"
+                onClick={() => onSelectTab("bio")}
+                className="shrink-0 px-1.5 py-0.5 bg-dark-surface text-phosphor-green hover:bg-black font-mono text-[10px] transition-colors cursor-pointer select-none"
+                title="Close window and return to SYSTEM_HOME"
+              >
+                [CLOSE X]
+              </button>
+            </div>
           </div>
           <ContactContent
             senderInput={senderInput}

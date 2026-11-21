@@ -45,15 +45,15 @@ export function DesktopWindowManager({
   const getWindowTitle = () => {
     switch (activeWindow) {
       case "about":
-        return "DOSSIER://ABOUT_ME.TXT";
+        return "DOSSIER://ABOUT.TXT";
       case "experience":
-        return "CAREER://LOG_RECORD.DAT";
+        return "CAREER://EXPERIENCE_LOG.DAT";
       case "projects":
-        return "PROJECTS://CATALOGUE.DIR";
+        return "PROJECTS://PROJECT_ARCHIVE.DIR";
       case "techstack":
         return "SYSTEM_SPECS://TECH_STACK.CFG";
       case "contact":
-        return "COMMS_LINK://REACH_OUT.SH";
+        return "COMMS_LINK://ESTABLISH_LINK.SH";
     }
   };
 
@@ -70,7 +70,7 @@ export function DesktopWindowManager({
   };
 
   return (
-    <div className="relative z-20 flex items-center justify-center w-full h-full p-4 pointer-events-auto">
+    <div className="absolute inset-0 z-20 flex items-center justify-center p-3 sm:p-4 pointer-events-auto">
       <div
         className={cn(
           "w-full shadow-2xl border-2 transition-all duration-150 animate-in fade-in zoom-in-95",
@@ -83,26 +83,31 @@ export function DesktopWindowManager({
         {/* Window Title Bar */}
         <div
           className={cn(
-            "px-3 py-1.5 flex items-center justify-between font-headline font-bold text-xs select-none",
+            "px-3 py-1.5 flex items-center justify-between gap-3 font-headline font-bold text-xs select-none min-w-0",
             isContact
               ? "bg-phosphor-green text-[#0A100A]"
               : "bg-amber text-dark-on-primary"
           )}
         >
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 min-w-0 flex-1">
             <span
               className={cn(
-                "inline-block w-2.5 h-2.5",
+                "inline-block w-2.5 h-2.5 shrink-0",
                 isContact ? "bg-[#0A100A]" : "bg-dark-surface"
               )}
             />
-            <span className="tracking-wide font-mono">{getWindowTitle()}</span>
+            <span
+              className="tracking-wide font-mono truncate min-w-0"
+              title={getWindowTitle()}
+            >
+              {getWindowTitle()}
+            </span>
           </div>
           <button
             type="button"
             onClick={onCloseWindow}
             className={cn(
-              "px-2 py-0.5 bg-dark-surface font-mono text-[11px] hover:bg-black transition-colors cursor-pointer",
+              "shrink-0 px-2 py-0.5 bg-dark-surface font-mono text-[11px] hover:bg-black transition-colors cursor-pointer select-none",
               isContact ? "text-phosphor-green" : "text-amber"
             )}
             title="Close this window"
@@ -112,7 +117,7 @@ export function DesktopWindowManager({
         </div>
 
         {/* Window Content Body */}
-        <div className="p-5 max-h-[380px] overflow-y-auto retro-scroll">
+        <div className="p-4 sm:p-5 max-h-[300px] overflow-y-auto retro-scroll">
           {activeWindow === "about" && (
             <AboutContent onNavigateToExperience={onNavigateToExperience} />
           )}

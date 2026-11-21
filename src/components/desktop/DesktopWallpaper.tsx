@@ -41,7 +41,7 @@ export function DesktopWallpaper({ onOpenWindow }: DesktopWallpaperProps) {
             <div className="w-10 h-10 border border-amber/60 bg-[#1A1710] flex items-center justify-center group-hover:bg-amber group-hover:text-dark-on-primary text-amber transition-colors">
               <Folder size={20} />
             </div>
-            <span className="text-[11px] group-hover:text-amber">PROJECTS.DIR</span>
+            <span className="text-[11px] group-hover:text-amber">PROJECT_ARCHIVE</span>
           </button>
 
           <button
@@ -52,7 +52,7 @@ export function DesktopWallpaper({ onOpenWindow }: DesktopWallpaperProps) {
             <div className="w-10 h-10 border border-amber/60 bg-[#1A1710] flex items-center justify-center group-hover:bg-amber group-hover:text-dark-on-primary text-amber transition-colors">
               <History size={20} />
             </div>
-            <span className="text-[11px] group-hover:text-amber">CAREER.LOG</span>
+            <span className="text-[11px] group-hover:text-amber">EXPERIENCE_LOG</span>
           </button>
 
           <button
@@ -63,7 +63,7 @@ export function DesktopWallpaper({ onOpenWindow }: DesktopWallpaperProps) {
             <div className="w-10 h-10 border border-amber/60 bg-[#1A1710] flex items-center justify-center group-hover:bg-amber group-hover:text-dark-on-primary text-amber transition-colors">
               <Cpu size={20} />
             </div>
-            <span className="text-[11px] group-hover:text-amber">SYSTEM_RAM</span>
+            <span className="text-[11px] group-hover:text-amber">DEV_PROFILE</span>
           </button>
 
           <button
@@ -74,7 +74,7 @@ export function DesktopWallpaper({ onOpenWindow }: DesktopWallpaperProps) {
             <div className="w-10 h-10 border border-phosphor-green/60 bg-[#1A1710] flex items-center justify-center text-phosphor-green group-hover:bg-phosphor-green group-hover:text-dark-on-primary transition-colors">
               <Terminal size={20} />
             </div>
-            <span className="text-[11px] text-phosphor-green">COMMS_LINK</span>
+            <span className="text-[11px] text-phosphor-green">ESTABLISH_LINK</span>
           </button>
         </div>
 

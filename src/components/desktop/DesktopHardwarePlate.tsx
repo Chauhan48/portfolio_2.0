@@ -21,7 +21,7 @@ export function DesktopHardwarePlate({
       <div className="flex items-center gap-3">
         <div className="border-2 border-key-dark/70 bg-[#28251E] text-amber px-3 py-1 font-headline font-bold tracking-widest text-xs flex items-center gap-2">
           <span className="w-2 h-2 bg-phosphor-green rounded-none inline-block" />
-          <span>STITCH MODEL VT-2026 // WORKSTATION</span>
+          <span>DEV MODEL VT-2026 // WORKSTATION</span>
         </div>
         <span className="text-xs font-mono text-key-dark/80 hidden sm:inline">
           SERIAL NO. 08492-REV.B

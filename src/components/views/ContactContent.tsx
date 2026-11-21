@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useRef, useEffect } from "react";
-import { cn } from "@/lib/utils";
 
 interface ContactContentProps {
   senderInput: string;

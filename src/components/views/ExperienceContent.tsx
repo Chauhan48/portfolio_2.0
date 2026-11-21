@@ -20,7 +20,7 @@ export function ExperienceContent({ isMobile = false }: ExperienceContentProps) 
               {role.title} @ {role.company}
             </div>
             <div className="text-[10px] text-amber-dim font-mono">
-              {role.period} // {role.location}
+              {role.period} {"//"} {role.location}
             </div>
             {role.summary && (
               <p className="text-[10px] text-dark-on-surface/90 italic">
@@ -58,7 +58,7 @@ export function ExperienceContent({ isMobile = false }: ExperienceContentProps) 
               {role.title} @ {role.company}
             </h3>
             <span className="text-amber-dim font-mono text-xs">
-              {role.period} // {role.location}
+              {role.period} {"//"} {role.location}
             </span>
           </div>
 

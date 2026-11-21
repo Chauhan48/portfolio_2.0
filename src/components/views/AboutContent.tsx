@@ -65,7 +65,7 @@ export function AboutContent({ onNavigateToExperience, isMobile = false }: About
             onClick={onNavigateToExperience}
             className="px-3 py-1 bg-amber text-dark-on-primary text-body-sm font-bold font-headline rounded-sm hover:bg-amber/90 transition-colors cursor-pointer"
           >
-            &gt; VIEW_WORK_HISTORY &gt;&gt;
+            &gt; VIEW_EXPERIENCE_LOG &gt;&gt;
           </button>
         </div>
       )}

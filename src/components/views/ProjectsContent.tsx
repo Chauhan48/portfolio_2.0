@@ -1,6 +1,5 @@
 import React from "react";
 import { PROJECTS_DATA } from "@/constants/portfolioData";
-import { cn } from "@/lib/utils";
 
 interface ProjectsContentProps {
   isMobile?: boolean;

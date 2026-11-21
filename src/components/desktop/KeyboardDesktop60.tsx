@@ -24,7 +24,7 @@ export function KeyboardDesktop60({
             &gt; INTEGRATED MECHANICAL KEYBOARD (60% VINTAGE LAYOUT)
           </span>
           <span className="hidden lg:inline text-amber-dim font-bold">
-            // CLICK ANY KEY OR TYPE ON YOUR PHYSICAL KEYBOARD
+            {"// CLICK ANY KEY OR TYPE ON YOUR PHYSICAL KEYBOARD"}
           </span>
         </div>
         <div className="flex items-center gap-3">

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef } from "react";
-import { WindowId, TabId } from "@/types/portfolio";
 
 interface UseKeyboardCaptureOptions {
   onPlayClick: () => void;

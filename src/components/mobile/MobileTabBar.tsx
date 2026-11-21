@@ -20,12 +20,12 @@ export function MobileTabBar({
   onToggleSound,
 }: MobileTabBarProps) {
   const tabs: { id: TabId; label: string; isGreen?: boolean }[] = [
-    { id: "bio", label: "[ BIO ]" },
+    { id: "bio", label: "[ SYSTEM_HOME ]" },
     { id: "about", label: "[ ABOUT ]" },
-    { id: "experience", label: "[ EXP ]" },
-    { id: "projects", label: "[ PROJ ]" },
-    { id: "techstack", label: "[ STACK ]" },
-    { id: "contact", label: "[ REACH OUT ]", isGreen: true },
+    { id: "experience", label: "[ EXPERIENCE_LOG ]" },
+    { id: "projects", label: "[ PROJECT_ARCHIVE ]" },
+    { id: "techstack", label: "[ TECH_STACK ]" },
+    { id: "contact", label: "[ ESTABLISH_LINK ]", isGreen: true },
   ];
 
   return (
@@ -33,7 +33,7 @@ export function MobileTabBar({
       {/* Top Handheld OS Status Bar */}
       <header className="bg-[#24211A] border-b border-amber/40 px-2 py-1 flex items-center justify-between text-[11px] font-mono z-30 select-none">
         <div className="flex items-center gap-1.5">
-          <span className="font-bold text-amber">&gt;SYS</span>
+          <span className="font-bold text-amber">&gt;SYS_HOME</span>
           <span className="text-amber-dim">|</span>
           <LiveClock format="short" className="text-amber font-mono" />
         </div>
