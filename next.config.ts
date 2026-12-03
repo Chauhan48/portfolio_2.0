@@ -1,9 +1,23 @@
 import type { NextConfig } from "next";
 
+const isGithubPages = process.env.GITHUB_PAGES === "true";
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "/portfolio_2.0";
+
 const nextConfig: NextConfig = {
   /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  ...(isGithubPages
+    ? {
+        output: "export",
+        trailingSlash: true,
+        images: {
+          unoptimized: true,
+        },
+        ...(basePath ? { basePath } : {}),
+      }
+    : {
+        cacheComponents: true,
+        partialPrefetching: true,
+      }),
   turbopack: {
     rules: {
       "*.css": {
