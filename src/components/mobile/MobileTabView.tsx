@@ -21,6 +21,7 @@ interface MobileTabViewProps {
   onTransmit: () => void;
   isTransmitting: boolean;
   transmitSuccess: boolean;
+  transmitError: string | null;
 }
 
 export function MobileTabView({
@@ -34,6 +35,7 @@ export function MobileTabView({
   onTransmit,
   isTransmitting,
   transmitSuccess,
+  transmitError,
 }: MobileTabViewProps) {
   return (
     <main className="relative flex-1 p-3 overflow-y-auto retro-scroll z-10 font-mono text-xs">
@@ -233,6 +235,7 @@ export function MobileTabView({
             onTransmit={onTransmit}
             isTransmitting={isTransmitting}
             transmitSuccess={transmitSuccess}
+            transmitError={transmitError}
             isMobile={true}
           />
         </div>

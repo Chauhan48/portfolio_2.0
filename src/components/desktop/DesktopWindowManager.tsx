@@ -22,6 +22,7 @@ interface DesktopWindowManagerProps {
   onTransmit: () => void;
   isTransmitting: boolean;
   transmitSuccess: boolean;
+  transmitError: string | null;
 }
 
 export function DesktopWindowManager({
@@ -37,6 +38,7 @@ export function DesktopWindowManager({
   onTransmit,
   isTransmitting,
   transmitSuccess,
+  transmitError,
 }: DesktopWindowManagerProps) {
   if (!activeWindow) return null;
 
@@ -135,6 +137,7 @@ export function DesktopWindowManager({
               onTransmit={onTransmit}
               isTransmitting={isTransmitting}
               transmitSuccess={transmitSuccess}
+              transmitError={transmitError}
             />
           )}
         </div>

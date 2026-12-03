@@ -28,6 +28,7 @@ interface MobileCyberdeckProps {
   onTransmit: () => void;
   isTransmitting: boolean;
   transmitSuccess: boolean;
+  transmitError: string | null;
 }
 
 export function MobileCyberdeck({
@@ -47,6 +48,7 @@ export function MobileCyberdeck({
   onTransmit,
   isTransmitting,
   transmitSuccess,
+  transmitError,
 }: MobileCyberdeckProps) {
   return (
     <div className="handheld-shell w-full max-w-[390px] rounded-2xl p-3 flex flex-col gap-3 min-h-[850px] shadow-2xl select-none mx-auto">
@@ -76,6 +78,7 @@ export function MobileCyberdeck({
             onTransmit={onTransmit}
             isTransmitting={isTransmitting}
             transmitSuccess={transmitSuccess}
+            transmitError={transmitError}
           />
 
           {/* CRT SCREEN STATUS LINE */}

@@ -22,13 +22,52 @@ export default function Home() {
   const { isDriveActive, flashDrive, flashTriple } = useDriveActivity();
 
   // Transmission State
+  const [senderInput, setSenderInput] = useState("");
+  const [messageBuffer, setMessageBuffer] = useState("");
   const [isTransmitting, setIsTransmitting] = useState(false);
   const [transmitSuccess, setTransmitSuccess] = useState(false);
+  const [transmitError, setTransmitError] = useState<string | null>(null);
+
+  const handleSenderChange = useCallback((val: string) => {
+    setSenderInput(val);
+    setTransmitSuccess(false);
+    setTransmitError(null);
+  }, []);
+
+  const handleMessageChange = useCallback((val: string) => {
+    setMessageBuffer(val);
+    setTransmitSuccess(false);
+    setTransmitError(null);
+  }, []);
+
+  const handleUpdateMessageBuffer = useCallback(
+    (updater: (prev: string) => string) => {
+      setMessageBuffer(updater);
+      setTransmitSuccess(false);
+      setTransmitError(null);
+    },
+    []
+  );
+
+  const handleClearMessageBuffer = useCallback(() => {
+    setMessageBuffer("");
+    setTransmitSuccess(false);
+    setTransmitError(null);
+  }, []);
 
   // Transmission Dispatch Handler
   const handleTransmit = useCallback(async () => {
-    // Access current messageBuffer via callback
+    if (isTransmitting) return;
+
+    const trimmedMessage = messageBuffer.trim();
+    if (!trimmedMessage) {
+      setTransmitSuccess(false);
+      setTransmitError("Transmission payload cannot be empty.");
+      return;
+    }
+
     setTransmitSuccess(false);
+    setTransmitError(null);
     playClick();
 
     // Trigger local simulation flash sequence
@@ -36,29 +75,30 @@ export default function Home() {
 
     setIsTransmitting(true);
     try {
-      // Dispatch to Next.js API route
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          sender: "Terminal User",
-          message: "Terminal Transmission Buffer",
+          sender: senderInput.trim(),
+          message: trimmedMessage,
         }),
       });
 
+      const data: { error?: string } | null = await res.json().catch(() => null);
+
       if (res.ok) {
         setTransmitSuccess(true);
+        setMessageBuffer("");
+        setSenderInput("");
       } else {
-        // Fallback simulation success if network error
-        setTransmitSuccess(true);
+        setTransmitError(data?.error || "Failed to dispatch signal via email.");
       }
     } catch {
-      // Graceful offline simulated transmission
-      setTransmitSuccess(true);
+      setTransmitError("Network error while dispatching signal.");
     } finally {
       setIsTransmitting(false);
     }
-  }, [playClick, flashTriple]);
+  }, [isTransmitting, messageBuffer, senderInput, playClick, flashTriple]);
 
   // Synchronized open contact handlers
   const openContactDesktop = useCallback(() => {
@@ -74,10 +114,6 @@ export default function Home() {
     depressedKey,
     activeKeyName,
     capsLockOn,
-    messageBuffer,
-    setMessageBuffer,
-    senderInput,
-    setSenderInput,
     handleVirtualKeyClick,
     clearBuffer,
   } = useKeyboardCapture({
@@ -86,6 +122,8 @@ export default function Home() {
     onOpenContactDesktop: openContactDesktop,
     onOpenContactMobile: openContactMobile,
     onTransmit: handleTransmit,
+    onUpdateMessageBuffer: handleUpdateMessageBuffer,
+    onClearMessageBuffer: handleClearMessageBuffer,
     isMobile: false, // Unified handler routes to active layout
   });
 
@@ -150,14 +188,15 @@ export default function Home() {
           soundEnabled={soundEnabled}
           onToggleSound={toggleSound}
           senderInput={senderInput}
-          onSenderChange={setSenderInput}
+          onSenderChange={handleSenderChange}
           messageBuffer={messageBuffer}
-          onMessageChange={setMessageBuffer}
+          onMessageChange={handleMessageChange}
           lastKeyBadge={activeKeyName}
           onClearBuffer={clearBuffer}
           onTransmit={handleTransmit}
           isTransmitting={isTransmitting}
           transmitSuccess={transmitSuccess}
+          transmitError={transmitError}
         />
       </div>
 
@@ -173,13 +212,14 @@ export default function Home() {
           soundEnabled={soundEnabled}
           onToggleSound={toggleSound}
           senderInput={senderInput}
-          onSenderChange={setSenderInput}
+          onSenderChange={handleSenderChange}
           messageBuffer={messageBuffer}
-          onMessageChange={setMessageBuffer}
+          onMessageChange={handleMessageChange}
           onClearBuffer={clearBuffer}
           onTransmit={handleTransmit}
           isTransmitting={isTransmitting}
           transmitSuccess={transmitSuccess}
+          transmitError={transmitError}
         />
       </div>
     </div>

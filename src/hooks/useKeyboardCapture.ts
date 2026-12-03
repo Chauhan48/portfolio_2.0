@@ -8,6 +8,8 @@ interface UseKeyboardCaptureOptions {
   onOpenContactDesktop: () => void;
   onOpenContactMobile: () => void;
   onTransmit: () => void;
+  onUpdateMessageBuffer: (updater: (prev: string) => string) => void;
+  onClearMessageBuffer: () => void;
   isMobile: boolean;
 }
 
@@ -17,13 +19,13 @@ export function useKeyboardCapture({
   onOpenContactDesktop,
   onOpenContactMobile,
   onTransmit,
+  onUpdateMessageBuffer,
+  onClearMessageBuffer,
   isMobile,
 }: UseKeyboardCaptureOptions) {
   const [depressedKey, setDepressedKey] = useState<string | null>(null);
   const [activeKeyName, setActiveKeyName] = useState<string>("NONE");
   const [capsLockOn, setCapsLockOn] = useState<boolean>(false);
-  const [messageBuffer, setMessageBuffer] = useState<string>("");
-  const [senderInput, setSenderInput] = useState<string>("");
 
   const depressTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -57,15 +59,15 @@ export function useKeyboardCapture({
       }
 
       if (key === "Backspace" || key === "DEL") {
-        setMessageBuffer((prev) => prev.slice(0, -1));
+        onUpdateMessageBuffer((prev) => prev.slice(0, -1));
       } else if (key === "Enter" || key === "RETURN" || key === "SEND") {
         onTransmit();
       } else if (key === " " || key === "SPACE") {
-        setMessageBuffer((prev) => prev + " ");
+        onUpdateMessageBuffer((prev) => prev + " ");
       } else if (key === "Tab") {
-        setMessageBuffer((prev) => prev + "  ");
+        onUpdateMessageBuffer((prev) => prev + "  ");
       } else if (key.length === 1) {
-        setMessageBuffer((prev) => prev + key);
+        onUpdateMessageBuffer((prev) => prev + key);
       }
     },
     [
@@ -74,6 +76,7 @@ export function useKeyboardCapture({
       onOpenContactDesktop,
       onOpenContactMobile,
       onTransmit,
+      onUpdateMessageBuffer,
     ]
   );
 
@@ -99,27 +102,29 @@ export function useKeyboardCapture({
         } else {
           onOpenContactDesktop();
         }
-        setMessageBuffer((prev) => prev + e.key);
+        onUpdateMessageBuffer((prev) => prev + e.key);
       }
     }
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [triggerKeyFeedback, isMobile, onOpenContactDesktop, onOpenContactMobile]);
+  }, [
+    triggerKeyFeedback,
+    isMobile,
+    onOpenContactDesktop,
+    onOpenContactMobile,
+    onUpdateMessageBuffer,
+  ]);
 
   const clearBuffer = useCallback(() => {
-    setMessageBuffer("");
+    onClearMessageBuffer();
     onPlayClick();
-  }, [onPlayClick]);
+  }, [onClearMessageBuffer, onPlayClick]);
 
   return {
     depressedKey,
     activeKeyName,
     capsLockOn,
-    messageBuffer,
-    setMessageBuffer,
-    senderInput,
-    setSenderInput,
     handleVirtualKeyClick,
     clearBuffer,
   };

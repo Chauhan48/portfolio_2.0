@@ -1,36 +1,94 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Anshit Chauhan — Portfolio
 
-## Getting Started
+Personal portfolio site built with Next.js, styled after a retro CRT workstation on desktop/tablet and a handheld cyberdeck terminal on mobile.
 
-First, run the development server:
+## Overview
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+The app renders two layouts depending on screen width:
+
+- **Desktop / Tablet (`md` and up):** A CRT monitor with a top menu bar, floating DOS-style windows (`About`, `Experience`, `Projects`, `Tech Stack`, `Contact`), a floppy drive activity LED, and an interactive 60% mechanical keyboard.
+- **Mobile (`< md`):** A compact handheld shell with a tabbed CRT screen (`BIO`, `ABOUT`, `EXP`, `PROJECTS`, `STACK`, `CONTACT`), speaker grille, drive indicator, and an on-screen keyboard dock.
+
+### Notable Details
+
+- **Interactive Keyboard & Audio:** Typing on a physical keyboard or clicking the on-screen keys depresses the corresponding keycaps, triggers Web Audio API click synthesis (toggleable), flashes the drive LED, and writes directly into the contact message buffer.
+- **Contact Form (`POST /api/contact`):** Sends messages via Nodemailer using SMTP credentials configured in `.env.local`.
+- **Single Data Source:** All bio, experience, project, and stack entries live in `src/constants/portfolioData.ts`.
+
+## Tech Stack
+
+- Next.js 16 (App Router)
+- React 19 & TypeScript
+- Tailwind CSS v4
+- Lucide React
+- Nodemailer
+
+## Folder Structure
+
+```text
+.
+├── design-references/          # Stitch HTML exports for desktop and mobile layouts
+│   ├── stitch-web/
+│   └── stitch-mobile/
+├── public/                     # Static assets
+├── src/
+│   ├── app/
+│   │   ├── api/contact/
+│   │   │   └── route.ts        # POST handler for contact form email dispatch
+│   │   ├── globals.css         # Theme variables, CRT effects, and hardware styling
+│   │   ├── layout.tsx          # Root layout and Space Grotesk / Space Mono fonts
+│   │   └── page.tsx            # Main client state coordinator (windows, tabs, input)
+│   ├── components/
+│   │   ├── desktop/            # Workstation shell, menu bar, wallpaper, 60% keyboard
+│   │   ├── mobile/             # Handheld cyberdeck shell, tab bar, mobile keyboard
+│   │   ├── shared/             # Activity LED, audio toggle, CRT status bar, keycap, clock
+│   │   └── views/              # Section views (About, Experience, Projects, Stack, Contact)
+│   ├── constants/
+│   │   ├── keyboardLayouts.ts  # Key definitions for desktop and mobile keyboards
+│   │   └── portfolioData.ts    # Portfolio content and bio specs
+│   ├── hooks/
+│   │   ├── useAudioSynthesizer.ts
+│   │   ├── useDriveActivity.ts
+│   │   └── useKeyboardCapture.ts
+│   ├── lib/
+│   │   ├── audio.ts            # Web Audio API mechanical click synthesizer
+│   │   ├── mailer.ts           # Nodemailer transport and email helper
+│   │   └── utils.ts
+│   └── types/
+│       └── portfolio.ts        # TypeScript interfaces for portfolio data and navigation
+├── .env.example                # Required SMTP environment variables
+├── next.config.ts
+├── package.json
+└── tsconfig.json
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Running Locally
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Install dependencies:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   ```bash
+   npm install
+   ```
 
-## Learn More
+2. Set up environment variables if you want the contact form to send emails:
 
-To learn more about Next.js, take a look at the following resources:
+   ```bash
+   cp .env.example .env.local
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   Fill in `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, and `CONTACT_RECIPIENT_EMAIL` in `.env.local`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. Start the development server:
 
-## Deploy on Vercel
+   ```bash
+   npm run dev
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+   Open [http://localhost:3000](http://localhost:3000).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Scripts
+
+- `npm run dev` — start the development server
+- `npm run build` — create a production build
+- `npm run start` — run the production server
+- `npm run lint` — run ESLint

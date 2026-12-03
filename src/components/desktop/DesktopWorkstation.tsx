@@ -31,6 +31,7 @@ interface DesktopWorkstationProps {
   onTransmit: () => void;
   isTransmitting: boolean;
   transmitSuccess: boolean;
+  transmitError: string | null;
 }
 
 export function DesktopWorkstation({
@@ -53,6 +54,7 @@ export function DesktopWorkstation({
   onTransmit,
   isTransmitting,
   transmitSuccess,
+  transmitError,
 }: DesktopWorkstationProps) {
   return (
     <div className="chassis-case w-full max-w-[1040px] rounded-xl p-4 md:p-6 flex flex-col gap-4 mx-auto select-none">
@@ -85,6 +87,7 @@ export function DesktopWorkstation({
               onTransmit={onTransmit}
               isTransmitting={isTransmitting}
               transmitSuccess={transmitSuccess}
+              transmitError={transmitError}
             />
           </main>
 

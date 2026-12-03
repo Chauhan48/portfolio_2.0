@@ -12,6 +12,7 @@ interface ContactContentProps {
   onTransmit: () => void;
   isTransmitting?: boolean;
   transmitSuccess?: boolean;
+  transmitError?: string | null;
   isMobile?: boolean;
 }
 
@@ -25,6 +26,7 @@ export function ContactContent({
   onTransmit,
   isTransmitting = false,
   transmitSuccess = false,
+  transmitError = null,
   isMobile = false,
 }: ContactContentProps) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -87,7 +89,13 @@ export function ContactContent({
 
           {transmitSuccess && (
             <div className="text-[10px] text-phosphor-green border border-phosphor-green bg-phosphor-green/10 p-1.5 animate-pulse font-mono">
-              &gt;&gt; SIGNAL DISPATCHED! Message recorded in terminal.
+              &gt;&gt; SIGNAL DISPATCHED! Email delivered to chauhananshit48@gmail.com.
+            </div>
+          )}
+
+          {transmitError && (
+            <div className="text-[10px] text-red-400 border border-red-500/70 bg-red-950/30 p-1.5 font-mono">
+              &gt;&gt; TRANSMISSION ERROR: {transmitError}
             </div>
           )}
         </div>
@@ -98,7 +106,7 @@ export function ContactContent({
   return (
     <div className="font-body text-body-sm text-dark-on-surface space-y-4">
       <div className="border-b border-phosphor-green/30 pb-2 text-xs text-phosphor-green font-mono">
-        <p>&gt; READY FOR TRANSMISSION TO: anshit.chauhan@retro-terminal.io</p>
+        <p>&gt; READY FOR TRANSMISSION TO: chauhananshit48@gmail.com</p>
         <p>&gt; Type via your physical keyboard or click the mechanical keys below!</p>
       </div>
 
@@ -163,7 +171,13 @@ export function ContactContent({
 
       {transmitSuccess && (
         <div className="text-xs text-phosphor-green font-mono p-2.5 border border-phosphor-green bg-phosphor-green/10 animate-pulse">
-          &gt;&gt; SIGNAL DISPATCHED SUCCESSFULLY! Response will arrive in your terminal inbox.
+          &gt;&gt; SIGNAL DISPATCHED SUCCESSFULLY! Email delivered to chauhananshit48@gmail.com.
+        </div>
+      )}
+
+      {transmitError && (
+        <div className="text-xs text-red-400 font-mono p-2.5 border border-red-500/70 bg-red-950/30">
+          &gt;&gt; TRANSMISSION ERROR: {transmitError}
         </div>
       )}
     </div>
